@@ -1,0 +1,162 @@
+/* Navigation styles */
+.navbar {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  padding: 20px 0;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.15)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.15)"/><circle cx="60" cy="80" r="1.5" fill="rgba(255,255,255,0.15)"/></svg>');
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-brand {
+  font-size: 28px;
+  font-weight: 800;
+  text-decoration: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+.navbar-brand::before {
+  content: '🌾';
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 50px;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar-nav a {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  padding: 14px 24px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  display: block;
+  min-width: fit-content;
+}
+
+.navbar-nav a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.navbar-nav a:hover::before {
+  left: 100%;
+}
+
+.navbar-nav a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-nav a.active {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .navbar-nav {
+    gap: 20px;
+  }
+
+  .navbar-brand {
+    font-size: 24px;
+  }
+
+  .navbar-brand::before {
+    font-size: 28px;
+  }
+}
+
+.navbar-nav a.admin-link {
+  background-color: #ff9800;
+  font-weight: 700;
+  padding: 8px 16px;
+}
+
+.navbar-nav a.admin-link:hover {
+  background-color: #f57c00;
+  color: white;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logout-btn {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #da190b;
+}
+
+@media (max-width: 768px) {
+  .navbar-nav {
+    gap: 15px;
+    font-size: 14px;
+  }
+
+  .navbar-brand {
+    font-size: 20px;
+  }
+}
