@@ -1,27 +1,41 @@
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-.env
+```gitignore
+# Python
 venv/
-ENV/
-env/
-.vscode/
-.idea/
+__pycache__/
 *.pyc
+*.pyo
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Node.js
+node_modules/
+
+# Build files
+dist/
+build/
+```
+```gitignore
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+*_log.txt
+
+# Environment variables
+.env
+
+# Node.js
+node_modules/
+
+# Temporary files
+tmp_*
+```
+
+
